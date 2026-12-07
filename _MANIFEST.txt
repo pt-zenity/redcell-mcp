@@ -1,0 +1,250 @@
+================================================================================
+REDCELL MCP SERVER FOR CLAUDE DESKTOP - COMPLETE PACKAGE
+================================================================================
+
+📦 CONTENTS:
+
+1. MCP SERVER (Ready to run)
+   ├── src/index.ts              - Full TypeScript implementation
+   ├── package.json              - Dependencies
+   ├── tsconfig.json             - TypeScript config
+   └── dist/                     - Compiled JavaScript (after npm run build)
+
+2. DOCUMENTATION (8 guides)
+   ├── QUICKSTART.md             ⭐ START HERE - 5 minute setup
+   ├── SETUP.md                  - Detailed installation
+   ├── README.md                 - Overview & architecture
+   ├── REDCELL-SKILL.md          - Command reference (daily use)
+   ├── CLAUDE-AGENT.md           - Autonomous agent workflows
+   ├── INTEGRATION.md            - Full integration guide
+   ├── COMPLETE-GUIDE.md         - This comprehensive guide
+   └── _MANIFEST.txt             - This file
+
+3. CONFIGURATION
+   ├── .env.example              - Environment variables template
+   ├── .gitignore                - Git ignore rules
+   └── package.json              - NPM dependencies
+
+================================================================================
+🚀 QUICK START (5 MINUTES)
+================================================================================
+
+1. Build MCP Server:
+   $ cd redcell-mcp
+   $ npm install
+   $ npm run build
+
+2. Configure Claude Desktop:
+   Edit ~/.claude/settings.json (macOS/Linux) or %AppData%\Claude\settings.json (Windows)
+   
+   Add:
+   {
+     "mcpServers": {
+       "redcell": {
+         "command": "node",
+         "args": ["/full/path/to/redcell-mcp/dist/index.js"],
+         "env": {"REDCELL_API": "http://localhost:8080"}
+       }
+     }
+   }
+
+3. Restart Claude Desktop (close & reopen completely)
+
+4. Test in Claude chat:
+   > list_sessions
+
+5. Use:
+   > create_session "My Lab" network "192.168.1.0/24"
+   > start_run sess_xxx "Find vulnerabilities" gpt-4
+   > list_findings sess_xxx high
+   > get_report sess_xxx pdf
+
+Done! ✅
+
+================================================================================
+📚 DOCUMENTATION GUIDE
+================================================================================
+
+If you are:                          Read:
+✓ New to this setup                  → QUICKSTART.md
+✓ Setting up for first time          → SETUP.md
+✓ Want to understand architecture    → README.md
+✓ Using daily                        → REDCELL-SKILL.md
+✓ Want automated workflows           → CLAUDE-AGENT.md
+✓ Doing custom integration           → INTEGRATION.md
+✓ Need complete reference            → COMPLETE-GUIDE.md
+
+================================================================================
+🛠️ TOOLS AVAILABLE (11)
+================================================================================
+
+Session Management:
+  • list_sessions         - List all sessions
+  • create_session        - Create new session (network/osint/code/mobile/general)
+
+Run Management:
+  • start_run             - Start engagement
+  • list_runs             - List runs in session
+  • get_run               - Get run details
+  • stop_run              - Stop active run
+
+Findings & Results:
+  • list_findings         - View findings (filter by severity)
+  • verify_finding        - Verify or dismiss finding
+  • get_hosts             - Discovered hosts
+  • get_loot              - Extracted credentials/files
+
+Reports & Output:
+  • get_report            - Generate PDF/JSON/SARIF
+  • steer_run             - Chat with orchestrator
+
+================================================================================
+⚠️ LEGAL NOTICE
+================================================================================
+
+REDCELL adalah untuk AUTHORIZED TESTING SAJA.
+
+✅ Legal uses:
+   - Penetration testing dengan written authorization
+   - Your own systems dan labs
+   - CTF competitions
+   - Security research
+   - Defensive security
+
+❌ Illegal uses:
+   - Testing tanpa authorization
+   - Exceeding scope
+   - Unauthorized access
+
+ANDA BERTANGGUNG JAWAB PENUH untuk:
+   - Mendapatkan written permission
+   - Tetap dalam scope
+   - Comply dengan hukum lokal/nasional
+
+Unauthorized computer access adalah CRIME di sebagian besar negara.
+
+================================================================================
+🔧 TROUBLESHOOTING
+================================================================================
+
+"Tool not found" error:
+  → npm run build (rebuild)
+  → Restart Claude Desktop
+  → Check settings.json path
+
+"Connection refused":
+  → curl http://localhost:8080/api/health (check REDCELL running)
+  → Check REDCELL_API in settings.json
+  → Check port 8080 available
+
+"Timeout" errors:
+  → Edit src/index.ts line 32: timeout: 90000
+  → npm run build
+  → Restart Claude Desktop
+
+"403 Unauthorized":
+  → Set REDCELL_SESSION env var dengan session cookie
+  → Get cookie dari browser DevTools → Application → Cookies
+
+================================================================================
+📞 SUPPORT & RESOURCES
+================================================================================
+
+REDCELL Documentation:
+  https://github.com/martian56/redcell
+
+MCP Specification:
+  https://modelcontextprotocol.io
+
+Claude Documentation:
+  https://claude.ai/docs
+
+This Integration:
+  See README.md, SETUP.md, or REDCELL-SKILL.md
+
+================================================================================
+📋 FILES EXPLANATION
+================================================================================
+
+src/index.ts
+  Complete MCP server implementation in TypeScript
+  - Axios HTTP client untuk REDCELL API
+  - 11 tool definitions
+  - Error handling dan retry logic
+  - Stdio transport untuk Claude Desktop
+
+package.json
+  Dependencies:
+  - @modelcontextprotocol/sdk (MCP framework)
+  - axios (HTTP client)
+  - ws (WebSocket support)
+
+QUICKSTART.md
+  5-minute setup guide - best starting point
+
+REDCELL-SKILL.md
+  Complete command reference dan workflow examples
+  - Daily reference untuk semua commands
+  - Best practices
+  - Tips dan tricks
+
+CLAUDE-AGENT.md
+  Autonomous agent definition untuk unattended runs
+  - Full penetration test automation
+  - Findings triage
+  - Report generation
+
+INTEGRATION.md
+  Detailed integration guide
+  - Multi-step configuration
+  - Different usage patterns
+  - CI/CD integration
+
+COMPLETE-GUIDE.md
+  Comprehensive reference
+  - All tools dijelaskan
+  - Full examples
+  - Security considerations
+
+================================================================================
+✨ NEXT STEPS
+================================================================================
+
+1. Read QUICKSTART.md (5 minutes)
+2. Build MCP server: npm install && npm run build
+3. Configure Claude Desktop settings.json
+4. Restart Claude Desktop
+5. Test: list_sessions
+6. Create session: create_session "Lab" network "192.168.1.0/24"
+7. Start pentest: start_run sess_xxx "Find vulns"
+8. Use daily: Reference REDCELL-SKILL.md
+
+For autonomous workflows, read CLAUDE-AGENT.md after basic setup.
+
+================================================================================
+🎓 LEARNING PATH
+================================================================================
+
+Beginner (Day 1):
+  → QUICKSTART.md (setup)
+  → REDCELL-SKILL.md (basic commands)
+  → Run first session
+
+Intermediate (Day 2-3):
+  → REDCELL-SKILL.md (advanced commands)
+  → Steer runs interactively
+  → Verify findings
+  → Generate reports
+
+Advanced (Day 4+):
+  → CLAUDE-AGENT.md (autonomous workflows)
+  → INTEGRATION.md (custom setup)
+  → Customize src/index.ts
+  → Integrate dengan CI/CD
+
+================================================================================
+Made for authorized security testing. Use responsibly.
+
+Generated: 2026-12-07
+Version: 1.0.0
+================================================================================
